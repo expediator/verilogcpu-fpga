@@ -1,0 +1,23 @@
+// 8-bit single-cycle CPU — test program
+// Instruction encoding: [15:13]=opcode [12:10]=rd [9:7]=rs [6:4]=rt [7:0]=imm8
+//
+// PC=0: LI  r1, 8          → opcode=111 rd=001 imm=0x08 → E408
+// PC=1: LI  r2, 7          → opcode=111 rd=010 imm=0x07 → E807
+// PC=2: ADD r3, r1, r2     → opcode=000 rd=011 rs=001 rt=010 → 0CA0  r3=0x0F(15)
+// PC=3: ADD r4, r3, r2     → opcode=000 rd=100 rs=011 rt=010 → 11A0  r4=0x16(22)
+// PC=4: SUB r5, r4, r1     → opcode=001 rd=101 rs=100 rt=001 → 3610  r5=0x0E(14)
+// PC=5: AND r6, r1, r2     → opcode=010 rd=110 rs=001 rt=010 → 58A0  r6=0x00(0)
+// PC=6: OR  r7, r1, r2     → opcode=011 rd=111 rs=001 rt=010 → 7CA0  r7=0x0F(15)
+// PC=7: NOP (ADD r0,r0,r0) → 0000
+// PC=8: BEQ r3, r2, -96   → opcode=110 rd=0 rs=r3 rt=r2 imm=0xA0 → C1A0
+//         (r3=15 ≠ r2=7 → not taken; falls through to PC=9 → NOPs)
+//
+E408
+E807
+0CA0
+11A0
+3610
+58A0
+7CA0
+0000
+C1A0
