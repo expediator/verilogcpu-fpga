@@ -1,0 +1,5 @@
+sim_alu
+sim_cpu
+sim_cpu.vcd
+program.mem
+*.vcd
